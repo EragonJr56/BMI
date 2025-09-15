@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BMI Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card" role="main">
+    <div class="grid">
+      <section class="left">
+        <div>
+          <h1>BMI Calculator</h1>
+          <p class="lead">Calculate your Body Mass Index (BMI). Switch units, enter weight and height, then press <strong>Calculate</strong>.</p>
+        </div>
+
+        <div class="panel" aria-labelledby="inputs">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <strong id="inputs">Inputs</strong>
+            <div class="unit-toggle" role="tablist" aria-label="Unit system">
+              <button id="metricBtn" class="active" role="tab" aria-selected="true">Metric</button>
+              <button id="imperialBtn" role="tab" aria-selected="false">Imperial</button>
+            </div>
+          </div>
+
+          <div style="display:grid;gap:10px">
+            <div class="row">
+              <label for="weight">Weight</label>
+              <input id="weight" type="number" min="0" step="0.1" placeholder="e.g. 70" aria-label="weight input" />
+              <span id="weightUnit" style="min-width:46px;text-align:right;color:var(--muted)">kg</span>
+            </div>
+
+            <div id="heightMetric" class="row">
+              <label for="heightCm">Height</label>
+              <input id="heightCm" type="number" min="0" step="0.1" placeholder="e.g. 175" aria-label="height in cm" />
+              <span style="min-width:46px;text-align:right;color:var(--muted)">cm</span>
+            </div>
+
+            <div id="heightImperial" style="display:none;gap:8px">
+              <div style="display:flex;gap:8px;margin-top:6px">
+                <div style="flex:1">
+                  <label for="heightFt">Feet</label>
+                  <input id="heightFt" type="number" min="0" step="1" placeholder="5" />
+                </div>
+                <div style="flex:1">
+                  <label for="heightIn">Inches</label>
+                  <input id="heightIn" type="number" min="0" step="0.1" placeholder="9" />
+                </div>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button id="calc" class="btn primary">Calculate</button>
+              <button id="reset" class="btn ghost">Reset</button>
+              <button id="copyBtn" class="btn ghost">Copy Result</button>
+            </div>
+
+            <p class="note">BMI categories (WHO): underweight &lt; 18.5, normal 18.5–24.9, overweight 25–29.9, obesity ≥ 30.</p>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:12px">
+          <div class="panel" style="flex:1">
+            <strong>Quick formula</strong>
+            <p class="info">Metric: <code>BMI = weight (kg) / (height (m))²</code><br>Imperial: <code>BMI = 703 × weight (lbs) / (height (in))²</code></p>
+          </div>
+
+          <div class="panel" style="width:160px">
+            <strong>Tip</strong>
+            <p class="info">Round to 1 decimal. Use the unit buttons to switch between systems.</p>
+          </div>
+        </div>
+      </section>
+
+      <aside class="right">
+        <div class="gauge panel" aria-live="polite">
+          <svg width="220" height="220" viewBox="0 0 220 220" role="img" aria-label="BMI gauge">
+            <defs>
+              <linearGradient id="g1" x1="0%" x2="100%" y1="0%" y2="0%">
+                <stop offset="0%" stop-color="#6ee7b7"/>
+                <stop offset="50%" stop-color="#facc15"/>
+                <stop offset="100%" stop-color="#ff6b6b"/>
+              </linearGradient>
+            </defs>
+            <circle class="bg" cx="110" cy="110" r="88" stroke-width="14" fill="none" />
+            <circle id="prog" class="progress" cx="110" cy="110" r="88" stroke="url(#g1)" stroke-width="14" stroke-dasharray="552" stroke-dashoffset="552" fill="none" />
+          </svg>
+
+          <div style="position:absolute;text-align:center">
+            <div class="bmi-value" id="bmiVal">—</div>
+            <div id="cat" class="category" style="background:transparent;color:var(--muted)">No data</div>
+          </div>
+        </div>
+
+        <div class="panel" style="width:100%">
+          <strong>Interpretation</strong>
+          <p class="info" id="interpret">Enter your data and press Calculate to see the BMI and category.</p>
+        </div>
+
+      </aside>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

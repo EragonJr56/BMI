@@ -1,0 +1,95 @@
+:root{
+    --bg:#0f1724; /* dark navy */
+    --card:#0b1220;
+    --muted:#9aa7bf;
+    --accent:#6ee7b7;
+    --danger:#ff6b6b;
+    --glass: rgba(255,255,255,0.04);
+    --radius:14px;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    min-height:100vh;
+    background:linear-gradient(180deg,#081022 0%, #05101a 100%);
+    color:#e6f0ff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:28px
+  }
+  
+  .card{
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    backdrop-filter:blur(6px);
+    border-radius:var(--radius);
+    width:100%;
+    max-width:920px;
+    padding:22px;
+    box-shadow:0 8px 30px rgba(2,6,23,0.6)
+  }
+  
+  .grid{display:grid;grid-template-columns:360px 1fr;gap:20px}
+  @media (max-width:880px){.grid{grid-template-columns:1fr}}
+  
+  .left{display:flex;flex-direction:column;gap:14px}
+  h1{margin:0;font-size:20px}
+  p.lead{margin:0;color:var(--muted);font-size:13px}
+  
+  .panel{background:var(--card);padding:12px;border-radius:12px}
+  .row{display:flex;gap:8px;align-items:center}
+  label{font-size:13px;color:var(--muted);min-width:80px}
+  input[type="number"], select{
+    background:transparent;
+    border:1px solid rgba(255,255,255,0.04);
+    padding:10px;
+    border-radius:8px;
+    color:inherit;
+    outline:none;
+    width:100%
+  }
+  .unit-toggle{display:flex;gap:8px}
+  .unit-toggle button{
+    flex:1;
+    padding:8px;
+    border-radius:8px;
+    border:1px solid rgba(255,255,255,0.03);
+    background:transparent;
+    color:var(--muted);
+    cursor:pointer
+  }
+  .unit-toggle button.active{
+    background:linear-gradient(90deg,#0b2236,#0b2a43);
+    color:var(--accent);
+    border-color:rgba(110,231,183,0.12)
+  }
+  
+  .actions{display:flex;gap:8px;margin-top:8px}
+  .btn{padding:10px 12px;border-radius:10px;border:0;cursor:pointer;font-weight:600}
+  .btn.primary{background:linear-gradient(90deg,#0ea5a9,#0284c7);color:white}
+  .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+  
+  /* right column */
+  .right{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+  .gauge{width:260px;height:260px;display:grid;place-items:center}
+  
+  .bmi-value{font-size:40px;font-weight:700;margin:6px 0}
+  .category{font-weight:700;padding:6px 12px;border-radius:999px}
+  
+  .info{color:var(--muted);font-size:13px;text-align:center;padding:0 8px}
+  
+  /* SVG gauge */
+  .gauge svg{transform:rotate(-90deg);overflow:visible}
+  .gauge .bg{stroke:rgba(255,255,255,0.06)}
+  .gauge .progress{stroke-linecap:round;stroke-width:14}
+  
+  footer.small{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+  
+  .copy{font-size:13px;color:var(--muted);cursor:pointer;text-decoration:underline}
+  
+  .note{font-size:12px;color:var(--muted);margin-top:8px}
+  
+  /* accessibility focus */
+  input:focus, button:focus{box-shadow:0 0 0 3px rgba(14,165,233,0.12);outline:none}
+  
